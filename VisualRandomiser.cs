@@ -85,11 +85,11 @@ public class VisualRandomiser : MonoBehaviour
         foreach (GameObject obj in _objects)
         {
             Vector3 flip = new Vector3
-            (
-                Random.value > 0.5 ? (_flipAxis.x == 1.0f ? -1.0f : 1.0f) : 1.0f,
-                Random.value > 0.5 ? (_flipAxis.y == 1.0f ? -1.0f : 1.0f) : 1.0f,
-                Random.value > 0.5 ? (_flipAxis.z == 1.0f ? -1.0f : 1.0f) : 1.0f
-            );
+           (
+                _flipAxis.x == 1.0f ? (Random.value > 0.5 ? -1.0f : 1.0f) : 1.0f,
+                _flipAxis.y == 1.0f ? (Random.value > 0.5 ? -1.0f : 1.0f) : 1.0f,
+                _flipAxis.z == 1.0f ? (Random.value > 0.5 ? -1.0f : 1.0f) : 1.0f
+           );
 
             obj.transform.localScale = Vector3.Scale(obj.transform.localScale, flip);
         }
